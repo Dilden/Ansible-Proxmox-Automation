@@ -1,0 +1,17 @@
+---
+- hosts: nodejs
+  remote_user: "{{ nodejs.ansible_user }}"
+
+  tasks:
+    - name: Install required packages
+      apt:
+        name:
+          - gnupg2
+          - curl
+          - ca-certificates
+          - lsb-release
+          - ubuntu-keyring
+        state: present
+      become: true
+  roles:
+    - nginx
