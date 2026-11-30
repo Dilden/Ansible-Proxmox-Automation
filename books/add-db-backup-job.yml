@@ -1,0 +1,25 @@
+---
+- hosts: cloud
+  user: "{{ cloud.ansible_user }}"
+
+  roles:
+    - { role: base, become: true }
+    - { role: mariadb, become: true }
+
+  tasks:
+    - name: Get build name
+      command: echo "db-{{ now(utc=true,fmt='%Y-%m-%d_%H-%M') }}"
+      register: stamp
+
+    - name: Backup DB
+      shell: "mariadb-dump --user={{ cloud.db_backup_user }} --password='{{ cloud.db_backup_pass }}' --single-transaction --extended-insert {{ cloud.db }} > {{ cloud.storage }}cloud/db/{{ stamp.stdout }}.sql"
+
+    # - name: Add DB backup cron
+    #   cron:
+    #     name: db backup
+    #     user: {{ cloud.ansible_user }}
+    #     job: "mariadb-dump --user={{ cloud.db_backup_user }} --password='{{ cloud.db_backup_pass }}' --single-transaction --extended-insert {{ cloud.db }} > {{ cloud.storage }}cloud/db/{{ stamp.stdout }}.sql"
+    #     minute: "5"
+    #     hour: "0"
+    #     weekday: "0"
+    #     state: present

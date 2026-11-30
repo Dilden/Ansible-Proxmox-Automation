@@ -19,3 +19,12 @@ vpn:
 cloud:
   vmid: "105"
   password: "{{ vault_105 }}"
+  ansible_user: nimbus
+  ansible_become_user: nimbus
+  ansible_become_password: "{{ vault_105 }}"
+  db: "{{ vault_105_db }}"
+  db_user: "{{ vault_105_db_user }}"
+  db_pass: "{{ vault_105_db_pass }}"
+  db_backup_user: "{{ vault_105_db_backup_user }}"
+  db_backup_pass: "{{ vault_105_db_backup_pass }}"
+  storage: "{{ storage_mnt }}"
