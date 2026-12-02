@@ -1,0 +1,20 @@
+- name: Add MariaDB APT repo
+  deb822_repository:
+    name: mariadb
+    types: deb
+    uris: "https://deb.mariadb.org/10.11/ubuntu"
+    suites: "noble"
+    components:
+      - main
+      - main/debug
+    signed_by: "https://mariadb.org/mariadb_release_signing_key.pgp"
+    state: present
+
+- name: Install MariaDB server and client
+  apt:
+    name:
+      - mariadb-server
+      - mariadb-client
+      - mariadb-backup
+    state: present
+    update_cache: true
