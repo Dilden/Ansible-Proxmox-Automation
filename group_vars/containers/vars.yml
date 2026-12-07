@@ -1,17 +1,18 @@
 plex:
   vmid: "100"
+  ansible_user: "{{ vault_100_user }}"
   password: "{{ vault_100 }}"
 closingtags:
   vmid: "101"
   password: "{{ vault_101 }}"
 nodejs:
   vmid: "102"
-  ansible_user: ctgs
+  ansible_user: "{{ vault_102_user }}"
   password: "{{ vault_102 }}"
-  ansible_become_user: ctgs
   ansible_become_password: "{{ vault_102 }}"
 pihole:
   vmid: "103"
+  ansible_user: "{{ vault_103_user }}"
   password: "{{ vault_103 }}"
 vpn:
   vmid: "104"
@@ -19,8 +20,7 @@ vpn:
 cloud:
   vmid: "105"
   password: "{{ vault_105 }}"
-  ansible_user: nimbus
-  ansible_become_user: nimbus
+  ansible_user: "{{ vault_105_user }}"
   ansible_become_password: "{{ vault_105 }}"
   db: "{{ vault_105_db }}"
   db_user: "{{ vault_105_db_user }}"
