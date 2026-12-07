@@ -11,7 +11,7 @@
 192.168.1.66 ansible_user=root
 
 [dns]
-pihole ansible_host=192.168.1.65 ansible_user=root
+pihole ansible_host=192.168.1.65 ansible_user="{{ vault_103_user}}"  password="{{ vault_103 }}" ansible_become_password="{{ vault_103 }}"
 
 [site]
 nodejs ansible_host=192.168.1.69 ansible_user=ctgs password="{{ vault_102 }}" ansible_become_password="{{ vault_102 }}"
@@ -21,10 +21,10 @@ cloud ansible_host=192.168.1.71 ansible_user=nimbus ansible_become_password="{{ 
 nodejs ansible_host=192.168.1.69 ansible_user=ctgs password="{{ vault_102 }}" ansible_become_password="{{ vault_102 }}"
 
 [containers]
-plex ansible_host=192.168.1.67 ansible_user=root
+plex ansible_host=192.168.1.67 ansible_user="{{ vault_100_user }}" password="{{ vault_100 }}" ansible_become_password="{{ vault_100 }}"
 nodejs ansible_host=192.168.1.69 ansible_user=ctgs password="{{ vault_102 }}" ansible_become_password="{{ vault_102 }}"
 cloud ansible_host=192.168.1.71 ansible_user=nimbus ansible_become_password="{{ vault_105 }}"
-pihole ansible_host=192.168.1.65 ansible_user=root
+pihole ansible_host=192.168.1.65 ansible_user="{{ vault_103_user}}"  password="{{ vault_103 }}" ansible_become_password="{{ vault_103 }}"
 # vpn ansible_host=192.168.1.70 ansible_user=root
 # log ansible_host=192.168.1.72 ansible_user=root
 
