@@ -4,3 +4,43 @@
       - fail2ban
     state: present
     update_cache: true
+
+- name: Add nginx-404.local config
+  copy:
+    src: nginx-404.local
+    dest: /etc/fail2ban/filter.d/nginx-404.local
+    owner: root
+    group: root
+    mode: 0644
+
+- name: Add nginx-badbots.local config
+  copy:
+    src: nginx-badbots.local
+    dest: /etc/fail2ban/filter.d/nginx-badbots.local
+    owner: root
+    group: root
+    mode: 0644
+
+- name: Add nginx-auth.local config
+  copy:
+    src: nginx-auth.local
+    dest: /etc/fail2ban/filter.d/nginx-auth.local
+    owner: root
+    group: root
+    mode: 0644
+
+- name: Add jail.local config
+  copy:
+    src: jail.local
+    dest: /etc/fail2ban/jail.local
+    owner: root
+    group: root
+    mode: 0644
+
+- name: Restart fail2ban service
+  tags: fail2ban, install
+  service:
+    name: fail2ban
+    state: restarted
+    enabled: yes
+  become: true

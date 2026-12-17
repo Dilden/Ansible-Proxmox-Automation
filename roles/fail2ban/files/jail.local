@@ -1,0 +1,43 @@
+[DEFAULT]
+# IPs that are never banned — add your own static IPs here
+ignoreip = 127.0.0.1/8 ::1
+allowipv6 = auto
+
+# Exponential ban time: first ban = bantime, each repeat multiplies by bantime_factor
+bantime       = 1h
+bantime.increment = true
+bantime.factor    = 2
+bantime.maxtime   = 4w
+
+findtime  = 10m
+maxretry  = 5
+
+# Use nftables backend if available; fall back to iptables
+backend = systemd
+
+[nginx-badbots]
+enabled  = true
+port     = http,https
+filter   = nginx-badbots
+logpath  = /var/log/nginx/access.log
+maxretry = 1
+bantime  = 24h
+findtime = 1h
+
+[nginx-auth]
+enabled  = true
+port     = http,https
+filter   = nginx-auth
+logpath  = /var/log/nginx/access.log
+maxretry = 5
+bantime  = 1h
+findtime = 5m
+
+[nginx-404]
+enabled  = true
+port     = http,https
+filter   = nginx-404
+logpath  = /var/log/nginx/access.log
+maxretry = 5
+bantime  = 30m
+findtime = 2m

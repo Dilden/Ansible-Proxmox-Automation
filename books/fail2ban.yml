@@ -1,4 +1,4 @@
 ---
-- hosts: containers
+- hosts: web
   roles:
     - { role: fail2ban, become: true }

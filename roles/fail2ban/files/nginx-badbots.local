@@ -1,0 +1,4 @@
+[Definition]
+failregex = (masscan|zgrab|nikto|sqlmap|nmap|python-requests\/[0-9]|curl\/[0-9]|Go-http-client|scanbot|dirbuster|gobuster|wfuzz|nuclei|wp-scan|dotdotpwn)
+ignoreregex = ^ .* "GET \/favicon\.ico"
+              ^ .* "GET \/robots\.txt"

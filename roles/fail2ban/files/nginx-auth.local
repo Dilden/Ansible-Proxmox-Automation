@@ -1,0 +1,3 @@
+[Definition]
+failregex = ^ .* "(GET|POST) .* HTTP.*" (401|403) .*$
+ignoreregex = ^ .* "GET \/\.well-known\/
