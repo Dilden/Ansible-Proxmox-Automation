@@ -36,3 +36,4 @@
   apt:
     name: nodejs
     state: latest
+  become: yes
